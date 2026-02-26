@@ -34,12 +34,55 @@ namespace Task_Project {
     }
     void TaskManager::loadFromFile() {
         std::ifstream file(filename);
+        if (!file.is_open()) {
+            return;
+        }
         std::string line;
         while (std::getline(file, line)) {
             if (line.empty()) continue;
-            tasks_.push_back(Task::deserialize(line));
-            if (tasks_.back().getId()>= nextId) nextId = tasks_.back().getId()+1;
+            try {
+                tasks_.push_back(Task::deserialize(line));
+                if (tasks_.back().getId()>=nextId) {
+                    nextId = tasks_.back().getId()+1;
+                }
+            } catch (const std::exception& e) {
+                std::cerr<<"Error al cargar la tarea: "<<e.what()<<std::endl;
+            }
         }
     }
 
+    void TaskManager::markAsCompleted(int id) {
+        for (auto& task : tasks_) {
+            if (task.getId()==id) {
+                task.setCompleted(true);
+                std::cout<<"Tarea #"<<id<<" completada"<<std::endl;
+                return;
+            }
+        }
+        std::cout<<"Tarea con ID "<<id<<" no encontrada"<<std::endl;
+    }
+
+    void TaskManager::deleteTask(int id) {
+        auto it = std::remove_if(tasks_.begin(), tasks_.end(), [id](const Task& t) {return t.getId()==id;});
+        if (it!=tasks_.end()) {
+            tasks_.erase(it, tasks_.end());
+            std::cout<<"Tarea #"<<id<<" eliminada"<<std::endl;
+        }
+        else {
+            std::cout<<"Tarea con ID "<<id<<" no encontrada"<<std::endl;
+        }
+    }
+
+    void TaskManager::searchByPriority(Priority p) const {
+        bool found = false;
+        for (const auto& task : tasks_) {
+            if (task.getPriority()==p) {
+                std::cout<<task<<std::endl;
+                found=true;
+            }
+        }
+        if (!found) {
+            std::cout<<"No hay tareas con esa prioridad."<<std::endl;
+        }
+    }
 }

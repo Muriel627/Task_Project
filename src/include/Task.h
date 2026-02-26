@@ -9,7 +9,7 @@ namespace Task_Project {
     private:
         int id_;
         std::string title_;
-        bool completed_;
+        bool completed_ = false;
         Priority priority_;
     public:
         Task(int id, std::string title, Priority priority = Priority::MEDIUM);

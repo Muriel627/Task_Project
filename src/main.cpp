@@ -18,6 +18,12 @@ int main() {
         std::cout<<"Opcion: ";
         std::cin>>choice;
 
+        if (std::cin.fail()) {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout<<"Entrada invalida. Ingrese un numero."<<std::endl;
+            continue;
+        }
         if (choice == 4)break;
         switch (choice) {
             case 1: manager.listTasks();

@@ -25,7 +25,10 @@ namespace Task_Project {
         std::string item;
         std::vector<std::string> tokens;
         while (std::getline(ss, item, '|')) tokens.push_back(item);
-        Task t(std::stoi(tokens[0]), tokens[1], (Priority)std::stoi(tokens[3]));
+        if (tokens.size()<4) {
+            throw std::runtime_error("Formato invalido en linea: "+line);
+        }
+        Task t(std::stoi(tokens[0]), tokens[1], static_cast<Priority>(std::stoi(tokens[3])));
         t.setCompleted(tokens[2]=="1");
         return t;
     }
