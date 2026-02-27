@@ -6,15 +6,16 @@ namespace Task_Project {
     class TaskManager {
     private:
         std::vector<Task> tasks_;
-        const std::string filename = "tasks.txt";
-        int nextId = 1;
+        const std::string filename_ = "tasks.txt";
+        int nextId_ = 1;
 
         void loadFromFile();
         void saveToFile();
     public:
         TaskManager();
         ~TaskManager();
-
+        TaskManager(const TaskManager&) = delete;
+        TaskManager& operator = (const TaskManager&) = delete;
         void addTask(const std::string& title, Priority p);
         void listTasks() const;
         void markAsCompleted(int id);

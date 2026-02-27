@@ -14,7 +14,7 @@ namespace Task_Project {
         saveToFile();
     }
     void TaskManager::addTask(const std::string& title, Priority p) {
-        tasks_.emplace_back(nextId++, title, p);
+        tasks_.emplace_back(nextId_++, title, p);
         std::cout<<"Tarea anadida con exito."<<std::endl;
     }
     void TaskManager::listTasks() const {
@@ -27,13 +27,13 @@ namespace Task_Project {
         }
     }
     void TaskManager::saveToFile() {
-        std::ofstream file(filename);
+        std::ofstream file(filename_);
         for ( const auto& task : tasks_) {
             file<<task.serialize()<<std::endl;
         }
     }
     void TaskManager::loadFromFile() {
-        std::ifstream file(filename);
+        std::ifstream file(filename_);
         if (!file.is_open()) {
             return;
         }
@@ -42,8 +42,8 @@ namespace Task_Project {
             if (line.empty()) continue;
             try {
                 tasks_.push_back(Task::deserialize(line));
-                if (tasks_.back().getId()>=nextId) {
-                    nextId = tasks_.back().getId()+1;
+                if (tasks_.back().getId()>=nextId_) {
+                    nextId_ = tasks_.back().getId()+1;
                 }
             } catch (const std::exception& e) {
                 std::cerr<<"Error al cargar la tarea: "<<e.what()<<std::endl;

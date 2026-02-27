@@ -5,20 +5,19 @@
 #include "Task.h"
 #include <sstream>
 #include <vector>
+#include <utility>
 namespace Task_Project {
-    Task::Task(int id, std::string title, Priority priority) : id_(id), title_(title), priority_(priority) {}
+    Task::Task(int id, std::string title, Priority priority) : id_(id), title_(std::move(title)), priority_(priority) {}
 
     std::ostream& operator<<(std::ostream& os, const Task& task) {
-        std::string pStr = (task.priority_==Priority::HIGH)? "[ALTA]":
-        (task.priority_==Priority::MEDIUM)? "[MEDIA]": "[BAJA]";
-
         os << (task.completed_? "[X]":"[]")
-        <<"#"<<task.id_<< " "<<task.title_<<" "<<pStr;
+        <<"#"<<task.id_<< " "<<task.title_<<" "<<priority_to_string(task.priority_);
         return os;
     }
     std::string Task::serialize() const {
-        return std::to_string(id_) + "|"+ title_ + "|"+ std::to_string(completed_)
-        + "|" + std::to_string((int)priority_);
+        std::ostringstream oss;
+        oss<<id_<<'|'<<title_<<'|'<<completed_<<'|'<<static_cast<int>(priority_);
+        return oss.str();
     }
     Task Task::deserialize(const std::string& line) {
         std::stringstream ss(line);
