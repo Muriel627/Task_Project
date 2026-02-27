@@ -5,6 +5,8 @@
 #include "TaskManager.h"
 #include <fstream>
 #include <algorithm>
+#include <filesystem>
+#include <iostream>
 
 namespace Task_Project {
     TaskManager::TaskManager() {
@@ -27,9 +29,26 @@ namespace Task_Project {
         }
     }
     void TaskManager::saveToFile() {
-        std::ofstream file(filename_);
+        const std::string temp_file = filename_ + ".tmp";
+        std::ofstream file(temp_file);
+        if (!file.is_open()) {
+            std::cerr<<"Error: no se pudo abrir "<<temp_file<<" para ."<<std::endl;
+            return;
+        }
         for ( const auto& task : tasks_) {
             file<<task.serialize()<<std::endl;
+        }
+        file.close();
+        if (file.fail()) {
+            std::cerr<<"Error: fallo al escribir en "<<temp_file<<std::endl;
+            std::filesystem::remove(temp_file);
+            return;
+        }
+        try {
+            std::filesystem::rename(temp_file, filename_);
+        }
+        catch (const std::filesystem::filesystem_error& e) {
+            std::cerr<<"Error al guardar archivo: "<<e.what()<<std::endl;
         }
     }
     void TaskManager::loadFromFile() {

@@ -1,3 +1,4 @@
+![CI](https://github.com/Muriel627/Task_Project/actions/workflows/ci.yml/badge.svg)
 # 📋 Task Manager CLI
 
 > Gestor de tareas por línea de comandos escrito en C++20.
@@ -14,7 +15,7 @@
 ## Requisitos
 
 - Compilador con soporte para **C++20** (GCC 11+, Clang 14+, MSVC 2019+)
-- **CMake** 4.0 o superior
+- **CMake** 3.20 o superior
 
 ## Compilación
 
